@@ -50,8 +50,7 @@ public class CategoryService
     }
 
     // Deletes a category using its ID
-    public void delete(int categoryId)
-    {
+    public void delete(int categoryId) {
         // Removes the category from the database
         categoryRepository.deleteById(categoryId);
     }
