@@ -31,8 +31,6 @@ public class CategoryService
         return categoryRepository.findById(categoryId).orElse(null);
     }
 
-
-
     // Creates and saves a new category
     public Category create(Category category)
     {
