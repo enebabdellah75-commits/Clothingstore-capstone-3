@@ -51,8 +51,10 @@ public class CategoryService
         return categoryRepository.save(category);
     }
 
+    // Deletes a category using its ID
     public void delete(int categoryId)
     {
-        // delete category
+        // Removes the category from the database
+        categoryRepository.deleteById(categoryId);
     }
 }
