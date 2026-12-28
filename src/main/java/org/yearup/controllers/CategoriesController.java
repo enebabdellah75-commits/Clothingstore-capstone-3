@@ -8,13 +8,20 @@ import org.yearup.models.Category;
 import org.yearup.models.Product;
 import org.yearup.service.CategoryService;
 import org.yearup.service.ProductService;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 import java.util.List;
 
-// add the annotations to make this a REST controller
-// add the annotation to make this controller the endpoint for the following url
-    // http://localhost:8080/categories
-// add annotation to allow cross site origin requests
+// Makes this class a REST controller
+@RestController
+
+// Sets the base URL for category requests
+@RequestMapping("categories")
+
+// Allows requests from the frontend application
+@CrossOrigin
 public class CategoriesController
 {
     private CategoryService categoryService;
@@ -62,12 +69,11 @@ public class CategoriesController
         return null;
     }
 
-
     // add annotation to call this method for a DELETE action - the url path must include the categoryId
     // add annotation to ensure that only an ADMIN can call this function
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
     {
-        // delete the category by id and return status 204 No Content
+        // delete the category
         return null;
     }
 }
