@@ -41,11 +41,14 @@ public class CategoryService
     }
 
 
-
+    // Updates an existing category
     public Category update(int categoryId, Category category)
     {
-        // update category and return the updated category
-        return null;
+        // Sets the category ID to the existing category ID
+        category.setCategoryId(categoryId);
+
+        // Saves the updated category and returns it
+        return categoryRepository.save(category);
     }
 
     public void delete(int categoryId)
