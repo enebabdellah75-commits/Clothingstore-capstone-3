@@ -16,11 +16,13 @@ public class CategoryService
         this.categoryRepository = categoryRepository;
     }
 
+    // Retrieves all categories from the database
     public List<Category> getAllCategories()
     {
-        // get all categories
-        return null;
+        // Uses the repository to get all categories
+        return categoryRepository.findAll();
     }
+
 
     public Category getById(int categoryId)
     {
