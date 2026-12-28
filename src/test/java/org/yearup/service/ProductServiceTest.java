@@ -106,4 +106,29 @@ class ProductServiceTest
         assertEquals(1, results.size());
         assertEquals("Hoodie", results.get(0).getName());
     }
+    // Tests that search returns products from the selected subcategory
+    @Test
+    public void search_shouldReturnProductsFromSelectedSubCategory()
+    {
+        // Arrange: Create products from different subcategories
+        Product hoodie = new Product(
+                1, "Classic Hoodie", new BigDecimal("50.00"),
+                1, "Warm hoodie", "Hoodies", 10, true, "hoodie.jpg");
+
+        Product shirt = new Product(
+                2, "Basic T-Shirt", new BigDecimal("20.00"),
+                1, "Cotton shirt", "T-Shirts", 15, false, "shirt.jpg");
+
+        // Tell the repository to return both products
+        when(productRepository.findAll())
+                .thenReturn(List.of(hoodie, shirt));
+
+        // Act: Search for products in the Hoodies subcategory
+        List<Product> results = productService.search(
+                null, null, null, "Hoodies");
+
+        // Assert: Only the hoodie should be returned
+        assertEquals(1, results.size());
+        assertEquals("Classic Hoodie", results.get(0).getName());
+    }
 }
