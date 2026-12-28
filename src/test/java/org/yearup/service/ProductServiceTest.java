@@ -131,4 +131,32 @@ class ProductServiceTest
         assertEquals(1, results.size());
         assertEquals("Classic Hoodie", results.get(0).getName());
     }
+    // Tests that updating a product also updates its stock quantity
+    @Test
+    public void update_shouldSaveUpdatedProductStock()
+    {
+        // Arrange: Create the existing product
+        Product existingProduct = new Product(
+                1, "Classic Hoodie", new BigDecimal("50.00"),
+                1, "Warm hoodie", "Hoodies", 10, true, "hoodie.jpg");
+
+        // Create a product with the new stock quantity
+        Product updatedProduct = new Product(
+                1, "Classic Hoodie", new BigDecimal("50.00"),
+                1, "Warm hoodie", "Hoodies", 25, true, "hoodie.jpg");
+
+        // Tell the repository to return the existing product
+        when(productRepository.findById(1))
+                .thenReturn(java.util.Optional.of(existingProduct));
+
+        // Tell the repository to return the saved product
+        when(productRepository.save(existingProduct))
+                .thenReturn(existingProduct);
+
+        // Act: Update the product
+        Product result = productService.update(1, updatedProduct);
+
+        // Assert: The stock quantity should be updated to 25
+        assertEquals(25, result.getStock());
+    }
 }
