@@ -37,7 +37,7 @@ public class CategoriesController
     }
 
     // GET /categories
-    // Allows anyone to retrieve all categories
+  // Allows anyone to retrieve all categories
     @GetMapping("")
     @PreAuthorize("permitAll()")
     public List<Category> getAll()
@@ -46,14 +46,16 @@ public class CategoriesController
         return categoryService.getAllCategories();
     }
 
-
-
-    // add the appropriate annotation for a get action
+    // GET /categories/{id}
+    // Retrieves one category using its ID
+    @GetMapping("{id}")
+    @PreAuthorize("permitAll()")
     public Category getById(@PathVariable int id)
     {
-        // get the category by id
-        return null;
+        // Finds the category by its ID
+        return categoryService.getById(id);
     }
+
 
     // the url to return all products in category 1 would look like this
     // https://localhost:8080/categories/1/products
