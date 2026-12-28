@@ -1,14 +1,15 @@
+
 package org.yearup.controllers;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Category;
 import org.yearup.models.Product;
 import org.yearup.service.CategoryService;
 import org.yearup.service.ProductService;
-import org.springframework.http.HttpStatus;
-
 
 import java.util.List;
 
@@ -34,7 +35,7 @@ public class CategoriesController
     }
 
     // GET /categories
-  // Allows anyone to retrieve all categories
+    // Allows anyone to retrieve all categories
     @GetMapping("")
     @PreAuthorize("permitAll()")
     public List<Category> getAll()
@@ -44,15 +45,23 @@ public class CategoriesController
     }
 
     // GET /categories/{id}
-    // Retrieves one category using its ID
+// Retrieves one category using its ID
     @GetMapping("{id}")
     @PreAuthorize("permitAll()")
     public Category getById(@PathVariable int id)
     {
-        // Finds the category by its ID
-        return categoryService.getById(id);
-    }
+        // Find the category using its ID
+        Category category = categoryService.getById(id);
 
+        // If the category does not exist, return 404 Not Found
+        if (category == null)
+        {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+        // Return the category if it exists
+        return category;
+    }
 
     // GET /categories/{categoryId}/products
     // Retrieves all products belonging to a specific category
@@ -64,12 +73,10 @@ public class CategoriesController
         return productService.listByCategoryId(categoryId);
     }
 
-
-
     // POST /categories
-   // Only ADMIN users are allowed to create categories
+    // Only ADMIN users are allowed to create categories
     @PostMapping("")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('admin')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
     {
         // Saves the new category through CategoryService
@@ -79,22 +86,20 @@ public class CategoriesController
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
-
     // PUT /categories/{id}
-   // Only ADMIN users are allowed to update categories
+    // Only ADMIN users are allowed to update categories
     @PutMapping("{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('admin')")
     public Category updateCategory(@PathVariable int id, @RequestBody Category category)
     {
         // Updates the category using its ID
         return categoryService.update(id, category);
     }
 
-
     // DELETE /categories/{id}
     // Only ADMIN users are allowed to delete categories
     @DeleteMapping("{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('admin')")
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
     {
         // Deletes the category using its ID
