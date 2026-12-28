@@ -24,9 +24,16 @@ import java.util.List;
 @CrossOrigin
 public class CategoriesController
 {
-    private CategoryService categoryService;
-    private ProductService productService;
+    // Services used to handle category and product operations
+    private final CategoryService categoryService;
+    private final ProductService productService;
 
+    // Constructor injection: Spring provides the required services
+    public CategoriesController(CategoryService categoryService, ProductService productService)
+    {
+        this.categoryService = categoryService;
+        this.productService = productService;
+    }
 
     // create an Autowired constructor to inject the categoryService and productService
 
