@@ -1,6 +1,7 @@
 package org.yearup.controllers;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -35,14 +36,17 @@ public class CategoriesController
         this.productService = productService;
     }
 
-    // create an Autowired constructor to inject the categoryService and productService
-
-    // add the appropriate annotation for a get action
+    // GET /categories
+    // Allows anyone to retrieve all categories
+    @GetMapping("")
+    @PreAuthorize("permitAll()")
     public List<Category> getAll()
     {
-        // find and return all categories
-        return null;
+        // Calls CategoryService to retrieve all categories
+        return categoryService.getAllCategories();
     }
+
+
 
     // add the appropriate annotation for a get action
     public Category getById(@PathVariable int id)
