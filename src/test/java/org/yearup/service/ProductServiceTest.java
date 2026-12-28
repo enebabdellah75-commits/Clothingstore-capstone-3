@@ -77,4 +77,33 @@ class ProductServiceTest
         assertEquals(1, results.size());
         assertEquals("Hoodie", results.get(0).getName());
     }
+    // Tests that search returns products within the selected price range
+    @Test
+    public void search_shouldReturnProductsWithinPriceRange()
+    {
+        // Arrange: Create three products with different prices
+        Product cheapProduct = new Product(
+                1, "Basic T-Shirt", new BigDecimal("10.00"),
+                1, "Basic shirt", "Tops", 10, true, "shirt.jpg");
+
+        Product middleProduct = new Product(
+                2, "Hoodie", new BigDecimal("50.00"),
+                1, "Warm hoodie", "Tops", 10, false, "hoodie.jpg");
+
+        Product expensiveProduct = new Product(
+                3, "Designer Jacket", new BigDecimal("100.00"),
+                1, "Designer jacket", "Tops", 5, true, "jacket.jpg");
+
+        // Tell the repository to return all three products
+        when(productRepository.findAll())
+                .thenReturn(List.of(cheapProduct, middleProduct, expensiveProduct));
+
+        // Act: Search for products between $20 and $60
+        List<Product> results = productService.search(
+                null, new BigDecimal("20.00"), new BigDecimal("60.00"), null);
+
+        // Assert: Only the $50 hoodie should be returned
+        assertEquals(1, results.size());
+        assertEquals("Hoodie", results.get(0).getName());
+    }
 }
