@@ -1,0 +1,56 @@
+package org.yearup.service;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.yearup.models.Product;
+import org.yearup.repository.ProductRepository;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class ProductServiceTest
+{
+    // Mock repository so we can test without connecting to the database
+    private ProductRepository productRepository;
+
+    // Service we want to test
+    private ProductService productService;
+
+    // Runs before each test
+    @BeforeEach
+    public void setUp()
+    {
+        // Creates a fake repository
+        productRepository = mock(ProductRepository.class);
+
+        // Gives the fake repository to ProductService
+        productService = new ProductService(productRepository);
+    }
+
+    // Tests that search returns both featured and non-featured products
+    @Test
+    public void search_shouldReturnFeaturedAndNonFeaturedProducts()
+    {
+        // Arrange: Create two products
+        Product featuredProduct = new Product(
+                1, "Featured Hoodie", new BigDecimal("50.00"),
+                1, "Hoodie", "Tops", 10, true, "hoodie.jpg");
+
+        Product regularProduct = new Product(
+                2, "Regular T-Shirt", new BigDecimal("20.00"),
+                1, "T-Shirt", "Tops", 15, false, "shirt.jpg");
+
+        // Tell the fake repository to return both products
+        when(productRepository.findAll())
+                .thenReturn(List.of(featuredProduct, regularProduct));
+
+        // Act: Search without filters
+        List<Product> results = productService.search(null, null, null, null);
+
+        // Assert: Both products should be returned
+        assertEquals(2, results.size());
+    }
+}

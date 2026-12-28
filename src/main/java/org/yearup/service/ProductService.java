@@ -57,7 +57,7 @@ public class ProductService
         existing.setFeatured(product.isFeatured());
         // Updates the product stock quantity
         existing.setStock(product.getStock());
-        existing.setImageUrl(product.getImageUrl());;
+        existing.setImageUrl(product.getImageUrl());
         return productRepository.save(existing);
     }
 
