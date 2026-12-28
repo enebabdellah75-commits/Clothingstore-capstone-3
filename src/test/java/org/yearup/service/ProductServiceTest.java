@@ -53,4 +53,28 @@ class ProductServiceTest
         // Assert: Both products should be returned
         assertEquals(2, results.size());
     }
+    // Tests that search returns only products in the selected category
+    @Test
+    public void search_shouldReturnProductsFromSelectedCategory()
+    {
+        // Arrange: Create products from two different categories
+        Product hoodie = new Product(
+                1, "Hoodie", new BigDecimal("50.00"),
+                1, "Warm hoodie", "Tops", 10, true, "hoodie.jpg");
+
+        Product jeans = new Product(
+                2, "Jeans", new BigDecimal("40.00"),
+                2, "Blue jeans", "Bottoms", 15, false, "jeans.jpg");
+
+        // Tell the repository to return only category 1 products
+        when(productRepository.findByCategoryId(1))
+                .thenReturn(List.of(hoodie));
+
+        // Act: Search for category 1
+        List<Product> results = productService.search(1, null, null, null);
+
+        // Assert: Only the hoodie should be returned
+        assertEquals(1, results.size());
+        assertEquals("Hoodie", results.get(0).getName());
+    }
 }
