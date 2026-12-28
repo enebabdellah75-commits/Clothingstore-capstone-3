@@ -12,6 +12,9 @@ import org.yearup.service.ProductService;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.PostMapping;
+
 
 import java.util.List;
 
@@ -69,13 +72,21 @@ public class CategoriesController
 
 
 
-    // add annotation to call this method for a POST action
-    // add annotation to ensure that only an ADMIN can call this function
+    // POST /categories
+   // Only ADMIN users are allowed to create categories
+    @PostMapping("")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
     {
-        // insert the category and return it with status 201 Created
-        return null;
+        // Saves the new category through CategoryService
+        Category saved = categoryService.create(category);
+
+        // Returns the saved category with HTTP 201 Created
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
+
+
+
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
     // add annotation to ensure that only an ADMIN can call this function
