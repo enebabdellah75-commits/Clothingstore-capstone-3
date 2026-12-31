@@ -1,3 +1,4 @@
+
 # Clothing Store – Capstone 3
 
 ## Project Overview
@@ -28,8 +29,8 @@ This project focuses on developing and improving the backend REST API using Java
 ### Clothing Store Homepage
 
 The homepage displays clothing products and allows users to filter products by category, price range, and color.
+<img width="2048" height="1351" alt="clothing-store-homepage" src="https://github.com/user-attachments/assets/4e399c63-2b02-485e-93f3-516d87ed421e" />
 
-![Clothing Store Homepage](docs/images/clothing-store-homepage.webp)
 
 ## Project Features
 
